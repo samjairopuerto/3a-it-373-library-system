@@ -11,16 +11,25 @@ class BookController extends Controller
 {
     public function index(Request $request)
     {
-        $books = Book::with('category')
+        $books = Book::with(['category', 'activeLoan'])
+            // The search is wrapped in its own group so its OR does not escape
+            // and break the category filter below.
             ->when($request->search, function ($query, $search) {
-                $query->where('title', 'like', "%{$search}%")
-                    ->orWhere('author', 'like', "%{$search}%");
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                        ->orWhere('author', 'like', "%{$search}%");
+                });
             })
+            ->when($request->category, fn ($query, $category) => $query->where('category_id', $category))
+            ->when($request->status === 'available', fn ($query) => $query->whereDoesntHave('activeLoan'))
+            ->when($request->status === 'borrowed', fn ($query) => $query->whereHas('activeLoan'))
             ->orderBy('title')
-            ->paginate(10)
+            ->paginate(12)
             ->withQueryString();
 
-        return view('books.index', compact('books'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('books.index', compact('books', 'categories'));
     }
 
 
@@ -46,6 +55,8 @@ class BookController extends Controller
 
     public function show(Book $book)
     {
+        $book->load(['category', 'activeLoan.user']);
+
         return view('books.show', compact('book'));
     }
 
