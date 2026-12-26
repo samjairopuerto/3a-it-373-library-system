@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('content')
+<div class="narrow">
     <h1>Create an account</h1>
     <form method="POST" action="{{ route('register.store') }}">
         @csrf
@@ -18,4 +19,5 @@
         <label>Type it again <input type="password" name="password_confirmation"></label>
         <button type="submit">Create account</button>
     </form>
+</div>
 @endsection

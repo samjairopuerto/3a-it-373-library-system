@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450" role="img" aria-label="The Selfish Gene by Richard Dawkins">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1055"/><stop offset="1" stop-color="#6a3fcb"/></linearGradient></defs>
+<rect width="300" height="450" fill="url(#g)"/><rect x="-40" y="40" width="200" height="200" rx="24" transform="rotate(20 60 140)" fill="#d6c7ff" opacity=".15"/><circle cx="250" cy="400" r="70" fill="#d6c7ff" opacity=".15"/>
+<rect x="0" y="0" width="14" height="450" fill="#000" opacity=".22"/>
+<rect x="40" y="60" width="220" height="3" fill="#d6c7ff"/><rect x="40" y="338" width="220" height="3" fill="#d6c7ff"/>
+<text text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="32" fill="#fff"><tspan x="150" y="170">The Selfish Gene</tspan></text>
+<text text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="1.5" fill="#d6c7ff"><tspan x="150" y="385">Richard Dawkins</tspan></text>
+<text x="150" y="428" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#fff" opacity=".6">SCIENCE</text>
+</svg>

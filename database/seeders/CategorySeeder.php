@@ -13,7 +13,7 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['Fiction', 'Reference', 'Filipiniana'] as $name) {
+        foreach (['Fiction', 'Fantasy', 'Young Adult', "Children's", 'Filipiniana', 'Science', 'Technology', 'History', 'Self-Help', 'Reference'] as $name) {
             Category::create(['name' => $name]);
         }
     }

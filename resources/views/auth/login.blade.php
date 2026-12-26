@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('content')
+<div class="narrow">
     <h1>Sign in</h1>
     <form method="POST" action="{{ route('login.store') }}">
         @csrf
@@ -14,4 +15,5 @@
         </label>
         <button type="submit">Sign in</button>
     </form>
+</div>
 @endsection

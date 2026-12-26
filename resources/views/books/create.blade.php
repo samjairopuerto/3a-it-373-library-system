@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('content')
+<div class="narrow">
     <h1>Add a Book</h1>
     <form method="POST" action="{{ route('books.store') }}" enctype="multipart/form-data">
         @csrf
@@ -44,4 +45,5 @@
 
         <button type="submit">Save</button>
     </form>
+</div>
 @endsection

@@ -1,11 +1,12 @@
 @extends('layouts.app')
 @section('content')
+<div class="narrow">
     <h1>Edit a Book</h1>
     <form method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data">
         @csrf
 
-        @if ($book->cover)
-            <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $book->title }}" width="120">
+        @if ($book->cover_url)
+            <img src="{{ $book->cover_url }}" alt="{{ $book->title }}" width="120">
         @endif
 
         <label>New cover photo - leave it empty to keep this one</label>
@@ -56,4 +57,5 @@
 
         <button type="submit">Update</button>
     </form>
+</div>
 @endsection
